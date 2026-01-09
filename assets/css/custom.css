@@ -1,0 +1,231 @@
+/**
+ * Chess Mates Club - Custom Styles
+ *
+ * Additional styles for the Chess Mates Club WordPress theme.
+ * These complement the theme.json configuration.
+ */
+
+/* ==========================================
+   Base Styles
+   ========================================== */
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================
+   Navigation Styles
+   ========================================== */
+
+.wp-block-navigation__responsive-container.is-menu-open {
+	padding: 2rem;
+}
+
+.wp-block-navigation__responsive-container-close {
+	top: 1rem;
+	right: 1rem;
+}
+
+/* Mobile navigation items */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	gap: 1rem;
+}
+
+/* ==========================================
+   Button Hover Effects
+   ========================================== */
+
+.wp-block-button__link {
+	transition: all 0.3s ease;
+}
+
+.wp-block-button__link:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ==========================================
+   Card Styles
+   ========================================== */
+
+.wp-block-group[style*="border-radius: 12px"],
+.wp-block-group[style*="border-radius:12px"] {
+	transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wp-block-group[style*="border-radius: 12px"]:hover,
+.wp-block-group[style*="border-radius:12px"]:hover {
+	transform: translateY(-4px);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================
+   Cover Block Enhancements
+   ========================================== */
+
+.wp-block-cover {
+	overflow: hidden;
+}
+
+.wp-block-cover::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	background: linear-gradient(135deg, rgba(45, 62, 80, 0.9) 0%, rgba(45, 62, 80, 0.7) 100%);
+	z-index: 1;
+}
+
+.wp-block-cover__inner-container {
+	position: relative;
+	z-index: 2;
+}
+
+/* ==========================================
+   Link Styles
+   ========================================== */
+
+a {
+	transition: color 0.2s ease;
+}
+
+/* Footer links */
+.wp-block-group.has-navy-background-color a {
+	color: var(--wp--preset--color--light-gray);
+	text-decoration: none;
+}
+
+.wp-block-group.has-navy-background-color a:hover {
+	color: var(--wp--preset--color--teal);
+}
+
+/* ==========================================
+   Social Links
+   ========================================== */
+
+.wp-block-social-links .wp-social-link {
+	transition: transform 0.2s ease;
+}
+
+.wp-block-social-links .wp-social-link:hover {
+	transform: scale(1.1);
+}
+
+/* ==========================================
+   Typography Refinements
+   ========================================== */
+
+h1, h2, h3, h4, h5, h6 {
+	letter-spacing: -0.02em;
+}
+
+p {
+	letter-spacing: 0.01em;
+}
+
+/* ==========================================
+   Separator Styles
+   ========================================== */
+
+.wp-block-separator {
+	opacity: 0.3;
+}
+
+/* ==========================================
+   Query Loop Styles
+   ========================================== */
+
+.wp-block-post-template {
+	gap: 2rem;
+}
+
+/* ==========================================
+   Mobile Responsive Adjustments
+   ========================================== */
+
+@media (max-width: 781px) {
+	/* Reduce padding on mobile */
+	.wp-block-cover {
+		min-height: 350px !important;
+	}
+
+	/* Stack columns on mobile */
+	.wp-block-columns {
+		flex-direction: column;
+	}
+
+	.wp-block-column {
+		flex-basis: 100% !important;
+		margin-bottom: 1.5rem;
+	}
+
+	/* Smaller headings on mobile */
+	h1.has-xxx-large-font-size {
+		font-size: 2rem;
+	}
+
+	h2.has-xx-large-font-size {
+		font-size: 1.75rem;
+	}
+
+	/* Adjust button padding on mobile */
+	.wp-block-button__link {
+		padding: 0.75rem 1.5rem;
+	}
+}
+
+@media (max-width: 480px) {
+	/* Further adjustments for small screens */
+	h1.has-xxx-large-font-size {
+		font-size: 1.75rem;
+	}
+
+	.wp-block-buttons {
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+
+	.wp-block-button {
+		width: 100%;
+	}
+
+	.wp-block-button__link {
+		width: 100%;
+		text-align: center;
+	}
+}
+
+/* ==========================================
+   Focus States (Accessibility)
+   ========================================== */
+
+a:focus,
+button:focus,
+.wp-block-button__link:focus {
+	outline: 2px solid var(--wp--preset--color--teal);
+	outline-offset: 2px;
+}
+
+/* ==========================================
+   Print Styles
+   ========================================== */
+
+@media print {
+	.wp-block-navigation,
+	.wp-block-social-links,
+	.wp-block-button {
+		display: none;
+	}
+
+	body {
+		font-size: 12pt;
+		line-height: 1.5;
+	}
+}
